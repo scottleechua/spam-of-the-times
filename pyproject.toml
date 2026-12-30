@@ -1,6 +1,6 @@
 [project]
 name = "spam-of-the-times"
-version = "1.3.0"
+version = "1.4.0"
 description = ""
 authors = [
     {name = "Scott Lee Chua", email = "scottleechua@gmail.com"}
