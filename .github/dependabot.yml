@@ -23,7 +23,7 @@ updates:
       default-days: 7
     groups:
       python-dev:
-        patterns: [jupyterlab, pre-commit]
+        patterns: [pre-commit]
         update-types: [minor, patch]
       python-app:
         patterns: ["*"]

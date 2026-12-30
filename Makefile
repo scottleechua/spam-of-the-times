@@ -10,10 +10,12 @@ init:
 
 update:
 	uv lock --upgrade
+	uv run python scripts/bump_bounds.py
+	uv lock
 	uv export --format requirements-txt -o requirements.txt
 	uv export --format requirements-txt --extra dev -o requirements-dev.txt
 
-release:
+release: update
 	if ! git diff --quiet; then \
 		git add . && \
 		git commit -m "Update files before version bump"; \
