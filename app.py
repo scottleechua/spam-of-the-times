@@ -1,10 +1,11 @@
-from dash import Dash, html, dcc, dash_table
-from dash.dependencies import Input, Output
-import plotly.express as px
+import datetime
+import os
+
 import flask
 import pandas as pd
-import os
-import datetime
+import plotly.express as px
+from dash import Dash, dash_table, dcc, html
+from dash.dependencies import Input, Output
 
 meta_tags = [
     {
@@ -104,7 +105,7 @@ fig.add_annotation(
     yref="paper",
     x=0.01,
     y=0.995,
-    font=dict(color="black"),
+    font={"color": "black"},
     borderwidth=0,
 )
 
@@ -116,18 +117,24 @@ fig.add_annotation(
     yref="paper",
     x=0.01,
     y=0.845,
-    font=dict(color="red"),
+    font={"color": "red"},
     borderwidth=0,
 )
 
 fig.update_layout(
-    legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+    legend={
+        "orientation": "h",
+        "yanchor": "bottom",
+        "y": 1.02,
+        "xanchor": "right",
+        "x": 1,
+    },
     legend_title=None,
     xaxis_title=None,
     xaxis_fixedrange=True,
     yaxis_fixedrange=True,
     font_family="Montserrat",
-    margin=dict(l=30, r=40, b=10),
+    margin={"l": 30, "r": 40, "b": 10},
 )
 
 fig.update_xaxes(tickprefix="<br>")
@@ -438,4 +445,4 @@ def serve_sitemap():
 
 
 if __name__ == "__main__":
-    app.run(debug=False, host="0.0.0.0", port=int(os.environ.get("PORT", 8050)))
+    app.run(debug=False, host="0.0.0.0", port=int(os.environ.get("PORT", "8050")))
