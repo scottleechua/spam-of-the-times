@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="a personal history of spam, marketing, and other text messages.">
+<meta name="google" content="nositelinkssearchbox">
+<meta property="og:title" content="spam of the times">
+<meta property="og:description" content="a personal history of spam, marketing, and other text messages.">
+<meta property="og:image" content="https://raw.githubusercontent.com/scottleechua/spam-of-the-times/main/assets/header_spamofthetimes.png">
+<meta property="og:image:alt" content="screenshot of a chart entitled &#x27;spam of the times&#x27; showing the count of spam texts received per day betwen September 2022 and February 2024">
+<meta property="twitter:title" content="spam of the times">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:description" content="a personal history of spam, marketing, and other text messages.">
+<meta property="twitter:image" content="https://raw.githubusercontent.com/scottleechua/spam-of-the-times/main/assets/header_spamofthetimes.png">
+<meta property="twitter:image:alt" content="screenshot of a chart entitled &#x27;spam of the times&#x27; showing the count of spam texts received per day betwen September 2022 and February 2024">
+<meta name="robots" content="noarchive">
+<title>spam of the times</title>
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/plotly.min.js"></script>
+<script defer src="/assets/site.js"></script>
+<script data-goatcounter="https://spamott.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div>
+<h1>spam of the times
+</h1>
+<div class="download-menu">
+<p>dataset: <a href="https://github.com/scottleechua/data/tree/main/spam-and-marketing-sms" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.kaggle.com/datasets/scottleechua/ph-spam-marketing-sms-w-timestamps" target="_blank" rel="noopener noreferrer">Kaggle</a>
+</p>
+</div>
+<div class="intro-divider">
+<div class="center-divider"><br>***
+</div><br>On Sep 27 2022, the Philippine Senate passed the <a href="https://www.philstar.com/headlines/2022/09/28/2212803/senate-approves-sim-registration-bill" target="_blank" rel="noopener noreferrer">SIM Registration Act</a> in a move against SMS spam, scams, and fraud.
+</div>
+<p>Two days later, I stopped deleting spam texts. In fact, I stopped deleting texts at all.
+</p>
+<div id="message-chart" role="img" aria-label="Histogram of text messages received over time, grouped by category">
+</div>
+<p>Around that time, I was fascinated by Mikko Hypponen&#x27;s <a href="https://archive.org/details/malwaremuseum" target="_blank" rel="noopener noreferrer">Malware Museum</a>, an online archive that treats computer viruses as cultural artifacts worthy of preservation and study. 
+</p>
+<p>We usually consider spam as digital detritus: something that clogs the servers, something to junk, something to purge. We feel like this should be a solved problem by now, and yet the only texts we ever get are spam.
+</p>
+<p>But in the way one can learn a lot about someone by going through their trash — what they had for lunch, what they bought, what they buy into — perhaps one can also learn about a society by the spam it tries to erase.
+</p>
+<p>Or perhaps not! But we&#x27;ll never know unless we study it, and we can&#x27;t study it without preserving it.
+</p>
+<div class="center-divider"><br>***
+</div>
+<p>By {{LATEST_MONTH}}, I had archived {{TOTAL_TEXTS}} texts in total. Instead of the usual <a href="https://cwiki.apache.org/confluence/display/spamassassin/Ham" target="_blank" rel="noopener noreferrer">&#x27;spam vs. ham&#x27;</a> binary labels commonly seen in <a href="https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset" target="_blank" rel="noopener noreferrer">spam detection training datasets</a>, I ended up sorting texts into five categories:
+</p>
+<ol>
+<li><strong>spam</strong> ({{PCT_SPAM}}%): unsolicited messages from unknown numbers;
+</li>
+<li><strong>ads</strong> ({{PCT_ADS}}%): marketing I can&#x27;t unsubscribe from;
+</li>
+<li><strong>gov</strong> ({{PCT_GOV}}%): PSAs and disaster warnings.
+</li>
+<li><strong>notifs</strong> ({{PCT_NOTIFS}}%): messages I both expect and welcome; and
+</li>
+<li><strong>OTP</strong> ({{PCT_OTP}}%): one-time passwords.
+</li>
+</ol>
+<p>The complete data dictionary and metadata are on <a href="https://github.com/scottleechua/data/tree/main/spam-and-marketing-sms" target="_blank" rel="noopener noreferrer">GitHub</a>, but for your reading pleasure, here&#x27;s every message from the first three categories:
+</p>
+<div class="dropdown-and-table">
+<label class="visually-hidden" for="filter_dropdown">Message category</label>
+<select id="filter_dropdown" class="custom-dropdown"><option value="spam">spam</option><option value="ads">ads</option><option value="gov">gov</option>
+</select>
+<div class="message-table" tabindex="0" role="region" aria-label="Messages">
+<table>
+<caption class="visually-hidden">Archived messages in the selected category, newest first
+</caption>
+<tbody id="table-container">
+</tbody>
+</table>
+</div>
+<p id="table-status" class="visually-hidden" role="status">
+</p>
+</div>
+<p><br>This is usually the part where — having sliced and diced the data every which way — I present you with the results of some statistical tests and draw some conclusions. I haven&#x27;t done that here. And I could say that I haven&#x27;t had the time, that the day job is busy and the nights are just packed.
+</p>
+<p>But the truth is that I just don&#x27;t want to. The charts you see on this page are more than enough for me. As the data collector <b>and</b> the data subject, it&#x27;s nice to take a step back and look at the shape of the thing, the outline of a life traced by the spam that sticks to it the way that barnacles accrue beneath a ship. It feels like being at my own funeral, like hearing someone else summarize my life. <em>He requested so many one-time passwords last May. Isn&#x27;t that so him?</em>
+</p>
+<p>Last year, as the SIM registration deadline approached, I thought this little archival exercise would soon conclude itself. But at 09:41 on the final day, the day <a href="https://www.sunstar.com.ph/cebu/local-news/54-million-unregistered-sim-cards-deactivated" target="_blank" rel="noopener noreferrer">54 million</a> unregistered phone numbers were permanently deactivated, I got a text saying:
+</p>
+<div class="sms-div">B D O-Advisory:Your registered mobile number needs to be updated today. Please update here: https:// shorten.tv /loginnow to continue receiving One-Time Pin (OTP)
+</div>
+<p>—and I let out a breath I didn&#x27;t know I&#x27;d been holding.
+</p>
+<div class="center-divider">***
+</div>
+<p>The full dataset of my text messages is freely available on <a href="https://github.com/scottleechua/data/tree/main/spam-and-marketing-sms" target="_blank" rel="noopener noreferrer">GitHub</a> and <a href="https://www.kaggle.com/datasets/scottleechua/ph-spam-marketing-sms-w-timestamps" target="_blank" rel="noopener noreferrer">Kaggle</a> under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC-BY-4.0 license</a>.
+</p>
+<p>For questions, feedback, or to get ⚠️ FREE signup instant cash!! 💰 — email scottleechua [at] gmail [dot] com.
+</p>
+<br>
+<footer>
+<p>favicon from <a href="https://www.flaticon.com/free-icons/old-phone" target="_blank" rel="noopener noreferrer">Flaticon</a><br>© 2024–{{YEAR}} <a href="https://scottleechua.com" target="_blank" rel="noopener noreferrer">Scott Lee Chua</a> 🇵🇭
+</p>
+</footer>
+</div>
+<noscript>
+<p>Enable JavaScript to view the interactive chart and message archive. You can also download the dataset using the links above.
+</p>
+</noscript>
+</body>
+</html>
