@@ -29,18 +29,6 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
 
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: cron
-      cronjob: "23 4 1 * *"
-      timezone: Asia/Singapore
-    cooldown:
-      default-days: 7
-    groups:
-      docker:
-        patterns: ["*"]
-
   - package-ecosystem: pre-commit
     directory: /
     schedule:
@@ -51,4 +39,12 @@ updates:
       default-days: 7
     groups:
       pre-commit-hooks:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      cloudflare-tooling:
         patterns: ["*"]

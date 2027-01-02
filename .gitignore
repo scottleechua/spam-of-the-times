@@ -6,3 +6,11 @@
 .ruff_cache/
 text-messages.csv
 .python-version
+dist/
+.wrangler/
+node_modules/
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/
