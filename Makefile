@@ -1,4 +1,4 @@
-.PHONY: build cloudflare-build dev init refresh test check release update
+.PHONY: build cloudflare-build dev init refresh test check spec-check release update
 
 build:
 	uv run --project site python site/build.py
@@ -15,9 +15,13 @@ dev: build
 test:
 	uv run --project site --frozen python -m unittest discover -s tests
 
+spec-check:
+	node scripts/check-spec.mjs --build
+
 check: test cloudflare-build
 	npm --prefix site run check
 	node --check site/assets/site.js
+	node scripts/check-spec.mjs --build
 
 init:
 	npm --prefix site ci

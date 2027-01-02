@@ -33,6 +33,23 @@ make init
 make check
 ```
 
+## Website specification audit
+
+The full [website specification](https://specification.website/checklist/) is tracked in
+[`scripts/spec-audit.json`](scripts/spec-audit.json), including reasons for every
+`na` and `wontfix` item. `partial` includes checks that still need manual verification.
+
+After building, run `make spec-check` to check for regressions against the audited
+baseline. This also runs in `make check` and CI; it does not imply full compliance.
+For production HTTP checks and upstream checklist changes, run:
+
+```sh
+node scripts/check-spec.mjs --all
+```
+
+To print all items and their findings, run
+`node scripts/check-spec.mjs --markdown`.
+
 ## Acknowledgements
 
 Thanks to Xiu Ting Foong for the website name!

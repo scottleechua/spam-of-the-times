@@ -1,0 +1,1389 @@
+{
+  "$schema_note": "Full specification.website v1 checklist, independently audited for spamofthetimes.com. All upstream IDs/categories/priorities retained. Checks are lightweight regression checks, not proof of full conformance. Manual and production evidence limitations are recorded per item.",
+  "spec": {
+    "source": "https://specification.website/checklist/",
+    "mcp": "https://mcp.specification.website/mcp",
+    "version": "v1",
+    "upstream_updated": "2026-12-30",
+    "last_audited": "2027-01-02",
+    "site_url": "https://spamofthetimes.com",
+    "reference_implementation": "read.komiks.space/scripts/spec-audit.json (local working copy, 2027-01-02)",
+    "scope": "Source, generated static output, and read-only production HTTP checks. No production deployment, field CWV, assistive technology session, DNSSEC/TLS scanner, or Cloudflare dashboard inspection. partial can mean verification remains outstanding.",
+    "verification_note": "Pass means the evidence described in notes was verified, not an accessibility certification. Partial includes missing behaviour and unresolved manual/provider verification. wontfix records audit scope decisions and can be revisited."
+  },
+  "statuses": {
+    "pass": "Verified compliant",
+    "partial": "Partially implemented; remaining gap in notes",
+    "fail": "Non-compliant and actionable",
+    "na": "Not applicable to this site",
+    "wontfix": "Intentionally declined with rationale",
+    "external": "Not in our control (platform/third-party constraint)"
+  },
+  "items": {
+    "doctype": {
+      "category": "foundations",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Both generated HTML pages declare HTML5."
+    },
+    "html-lang": {
+      "category": "foundations",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Homepage and 404 declare html lang=en."
+    },
+    "meta-charset": {
+      "category": "foundations",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Both pages declare UTF-8."
+    },
+    "meta-viewport": {
+      "category": "foundations",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Both pages allow device-width and initial-scale=1 without disabling zoom."
+    },
+    "title": {
+      "category": "foundations",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Homepage and error page have distinct nonempty titles."
+    },
+    "meta-description": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Built homepage and 404 both have nonempty descriptions."
+    },
+    "canonical-url": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Built homepage declares https://spamofthetimes.com/ as canonical. Production deployment is pending."
+    },
+    "favicons": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "auto-build",
+      "notes": "Homepage links an existing ICO. No SVG, touch icon, or complete icon set; 404 has no icon link."
+    },
+    "theme-color": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Both built HTML pages declare white (#ffffff) as browser theme color, matching the current design."
+    },
+    "color-scheme": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Both built HTML pages explicitly support the existing light color scheme through metadata."
+    },
+    "open-graph": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Built homepage includes og:title, description, image, image:alt, type=website and the canonical og:url. Social image remains hosted on raw GitHub; production deployment is pending."
+    },
+    "feed-discovery": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "A single data visualisation and essay, with no post feed or feed endpoint to discover."
+    },
+    "feed-hygiene": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "No RSS or Atom feed is published."
+    },
+    "popover-api": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No popovers, floating menus or custom tooltips in site-owned UI."
+    },
+    "websub": {
+      "category": "foundations",
+      "priority": "optional",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "No syndication feed or subscription service."
+    },
+    "dialog-element": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "No modal dialogs."
+    },
+    "anchor-positioning": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No anchored floating UI."
+    },
+    "customizable-select": {
+      "category": "foundations",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "Keep the native category select and platform menu; custom select styling adds no needed functionality."
+    },
+    "text-wrap": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "Retain existing browser wrapping and essay layout; balance/pretty is an optional visual enhancement here."
+    },
+    "container-queries": {
+      "category": "foundations",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No reusable components requiring layout based on an independent container; the existing viewport breakpoint is sufficient."
+    },
+    "invoker-commands": {
+      "category": "foundations",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No dialog or popover actions to invoke."
+    },
+    "built-in-ai": {
+      "category": "foundations",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No on-device AI feature."
+    },
+    "for-sale-dns": {
+      "category": "foundations",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "This domain is in use and is not being offered for sale."
+    },
+    "robots-txt": {
+      "category": "seo",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Live 2027-01-02: valid robots.txt includes canonical sitemap and Cloudflare-managed rules; local file supplies the sitemap line."
+    },
+    "xml-sitemaps": {
+      "category": "seo",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Build discovers HTML routes, emits canonical apex URLs and excludes 404.html; covered by unit tests."
+    },
+    "sitemap-index": {
+      "category": "seo",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "One indexable page, far below sitemap splitting limits."
+    },
+    "image-sitemaps": {
+      "category": "seo",
+      "priority": "optional",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "No gallery or indexable editorial image collection; the screenshot is a social preview asset."
+    },
+    "url-structure": {
+      "category": "seo",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "manual",
+      "notes": "One stable root URL with predictable root-relative asset and JSON URLs."
+    },
+    "redirects": {
+      "category": "seo",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Live 2027-01-02: HTTP redirects permanently to HTTPS; www permanently redirects to apex, preserving path and query."
+    },
+    "server-side-rendering": {
+      "category": "seo",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Essay and statistics are static HTML. Chart and message archive require JS and fetched JSON; no static message/chart equivalent."
+    },
+    "soft-404": {
+      "category": "seo",
+      "priority": "avoid",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Live 2027-01-02: a nonexistent path returns HTTP 404. Local config uses 404-page and includes a custom error page."
+    },
+    "meta-robots": {
+      "category": "seo",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Homepage retains its existing noarchive directive without noindex; 404 explicitly declares noindex. noarchive is ignored by some crawlers and is not relied on for indexing control."
+    },
+    "heading-hierarchy": {
+      "category": "seo",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Each generated page has one nonempty h1 with no skipped heading levels."
+    },
+    "internal-linking": {
+      "category": "seo",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "Only one content page, so no content hierarchy or related pages to interlink; 404 links home."
+    },
+    "structured-data": {
+      "category": "seo",
+      "priority": "recommended",
+      "status": "fail",
+      "check": "auto-build",
+      "notes": "No JSON-LD describing the page or public dataset."
+    },
+    "breadcrumbs": {
+      "category": "seo",
+      "priority": "recommended",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "A single root page has no parent/child navigation hierarchy."
+    },
+    "indexnow": {
+      "category": "seo",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "Sitemap discovery is sufficient for one page; do not add another notification service for this site."
+    },
+    "color-contrast": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Body uses browser black/white defaults and select uses #333 on white; Plotly categorical colours and rendered labels need measured contrast checks."
+    },
+    "contrast-color": {
+      "category": "accessibility",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "No dynamic theme or backgrounds needing CSS contrast-color; retain current palette."
+    },
+    "forced-colors": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Native controls inherit platform behaviour, but Plotly chart and custom row colours have not been tested in forced-colors mode."
+    },
+    "reflow-and-text-resizing": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Fluid chart, wrapping message cells and one small-screen breakpoint exist. Full 320 CSS-pixel and 400% zoom verification is outstanding."
+    },
+    "image-alt-text": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "partial",
+      "check": "auto-build",
+      "notes": "No content img elements; social image has alt metadata. Chart has a generic role=img label but lacks an equivalent description of the plotted data."
+    },
+    "form-labels": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Category select is associated with a visually hidden Message category label."
+    },
+    "keyboard-navigation": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Native select and focusable message scroll region work through native keyboard behaviour; chart legend interaction has no explicit keyboard equivalent in site code."
+    },
+    "focus-indicators": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "partial",
+      "check": "manual",
+      "notes": "No CSS suppresses browser outlines, but visible focus across Plotly and all native controls has not been verified in a browser audit."
+    },
+    "focus-not-obscured": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "No fixed overlays or sticky UI; focus visibility inside the scroll region and chart still needs a rendered keyboard audit."
+    },
+    "hover-and-focus-content": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Site-owned UI has no hover-only popups. Plotly hover tooltips need keyboard/dismissal/persistence review."
+    },
+    "skip-links": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Both pages have a first-focusable Skip to content link, visible on focus, targeting main-content with tabindex=-1. Keyboard behaviour is verified locally."
+    },
+    "inert-attribute": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No modal, off-canvas or temporarily inactive panel."
+    },
+    "semantic-html": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Homepage content is in main with a sibling footer. 404 content is also in main; existing native select/table semantics are retained."
+    },
+    "aria-usage": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Live status and labelled scroll region exist. role=img on the interactive Plotly container may hide interactive descendants; assistive technology verification is outstanding."
+    },
+    "accessible-names": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Select, message region and chart container have names; generated chart controls and tick/legend names require a screen-reader audit."
+    },
+    "link-text": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "pass",
+      "check": "manual",
+      "notes": "Source links have descriptive text such as dataset destinations, named articles and Return to spam of the times; no empty or click-here links."
+    },
+    "empty-links-buttons": {
+      "category": "accessibility",
+      "priority": "avoid",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "No empty links or site-owned buttons in generated HTML."
+    },
+    "form-errors": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "na",
+      "check": "manual",
+      "notes": "No user-submitted form or editable input validation; fetch errors are tracked under status messages."
+    },
+    "status-messages": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "manual",
+      "notes": "Message counts and fetch failures use role=status; messages are inserted as text rather than HTML."
+    },
+    "review-before-submit": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No legal, financial or data-changing submission workflow."
+    },
+    "accessible-authentication": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No accounts, login, CAPTCHA or authentication."
+    },
+    "redundant-entry": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No multi-step input flow."
+    },
+    "consistent-help": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "manual",
+      "notes": "One content page has a fixed contact sentence and dataset links; no varying multi-page help placement."
+    },
+    "autofill": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "The sole select chooses a message category; no personal data fields support autocomplete."
+    },
+    "time-limits": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "na",
+      "check": "manual",
+      "notes": "No sessions, countdowns, auto-refresh or expiring user tasks."
+    },
+    "document-language": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "partial",
+      "check": "auto-build",
+      "notes": "Document language is English; multilingual SMS quotes and messages lack individual language metadata."
+    },
+    "reduced-motion": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "partial",
+      "check": "auto-build",
+      "notes": "Site-owned code has no animation, but there is no reduced-motion handling for the interactive Plotly renderer."
+    },
+    "autoplay-media": {
+      "category": "accessibility",
+      "priority": "avoid",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "No autoplay audio or video."
+    },
+    "accessibility-overlays": {
+      "category": "accessibility",
+      "priority": "avoid",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "No accessibility overlay scripts."
+    },
+    "captions-and-transcripts": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "na",
+      "check": "manual",
+      "notes": "No audio or video content."
+    },
+    "data-tables": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "partial",
+      "check": "auto-build",
+      "notes": "Message table now has its existing caption plus a visually hidden Message column heading with scope=col. Chart still lacks an equivalent accessible data table."
+    },
+    "touch-target-size": {
+      "category": "accessibility",
+      "priority": "required",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Category select is 36px high. Inline links and Plotly legend hit areas need measured target-size/spacing checks."
+    },
+    "dragging-movements": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "manual",
+      "notes": "Chart axes are fixed-range and the mode bar is disabled; site-owned functionality does not require dragging."
+    },
+    "hidden-until-found": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No collapsed searchable sections or hidden article panels."
+    },
+    "mobile-form-inputs": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "Native category select has no text entry, input mode or keyboard type to configure."
+    },
+    "native-interactive-elements": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Category filter and links use native elements; Plotly legend is a custom interaction with keyboard verification outstanding."
+    },
+    "css-state-selectors": {
+      "category": "accessibility",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No input validation, disclosure widgets or custom interaction states needing these selectors; native select handles state."
+    },
+    "https-tls": {
+      "category": "security",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Production apex returns HTTP 200 over HTTPS with certificate validation, observed 2027-01-02."
+    },
+    "tls-configuration": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "HTTPS succeeds behind Cloudflare; supported protocol/cipher versions and minimum TLS dashboard configuration were not audited."
+    },
+    "hsts": {
+      "category": "security",
+      "priority": "required",
+      "status": "fail",
+      "check": "auto-live",
+      "notes": "Production homepage response has no Strict-Transport-Security header on 2027-01-02."
+    },
+    "mixed-content": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Source HTML, stylesheet imports, JS fetches and analytics endpoints use HTTPS or same-origin paths; live HTML check also guards HTTP resource URLs."
+    },
+    "content-security-policy": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "fail",
+      "check": "auto-live",
+      "notes": "Neither static _headers nor production homepage sends a Content-Security-Policy. Any future policy must be tested with Plotly, Google Fonts and GoatCounter."
+    },
+    "reporting-endpoints": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Cloudflare sends NEL and Report-To transport reporting. No site-controlled CSP reporting endpoint or monitoring workflow is configured."
+    },
+    "security-txt": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "wontfix",
+      "check": "auto-live",
+      "notes": "Owner explicitly declined changes on 2027-01-02. Live endpoint is managed outside static source; Expires is 2036-12-31 (beyond the recommended one-year renewal window), and no Canonical field is present. Retain the existing endpoint as a deliberate exception."
+    },
+    "x-content-type-options": {
+      "category": "security",
+      "priority": "required",
+      "status": "partial",
+      "check": "auto-live",
+      "notes": "Implemented nosniff for all static asset paths in _headers and verified locally. Production previously lacked it; deployment/live verification is pending."
+    },
+    "frame-ancestors": {
+      "category": "security",
+      "priority": "required",
+      "status": "fail",
+      "check": "auto-live",
+      "notes": "No CSP frame-ancestors or X-Frame-Options in production or static header rules."
+    },
+    "fetch-metadata": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "Public read-only static assets; no authenticated state-changing endpoints to protect with request metadata checks."
+    },
+    "cross-origin-isolation": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "na",
+      "check": "auto-live",
+      "notes": "No SharedArrayBuffer or feature requiring cross-origin isolation; imposing COEP could disrupt external fonts/analytics without benefit to this site."
+    },
+    "referrer-policy": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "auto-live",
+      "notes": "Implemented strict-origin-when-cross-origin for all static asset paths and verified locally. Production deployment/live verification is pending."
+    },
+    "permissions-policy": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "auto-live",
+      "notes": "Implemented a static Permissions-Policy disabling camera, microphone, geolocation, payment and USB; verified locally. Production deployment/live verification is pending."
+    },
+    "subresource-integrity": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "auto-build",
+      "notes": "Plotly and site JS are same-origin. External GoatCounter count.js has no pinned integrity hash; CSS also loads external font resources."
+    },
+    "digest-fields": {
+      "category": "security",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "Do not add content digest headers to a small public static site; HTTPS protects delivery and there is no signed download workflow."
+    },
+    "sanitizer-api": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "SMS strings are inserted with textContent, never interpreted as HTML. No user-HTML feature needs sanitisation."
+    },
+    "trusted-types": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "auto-live",
+      "notes": "Site-owned code avoids HTML sinks, but no Trusted Types policy or CSP enforcement is configured; Plotly compatibility has not been tested."
+    },
+    "x-xss-protection": {
+      "category": "security",
+      "priority": "avoid",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Production does not send the obsolete X-XSS-Protection header, observed 2027-01-02."
+    },
+    "passkeys": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No login or accounts."
+    },
+    "cookie-attributes": {
+      "category": "security",
+      "priority": "required",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "Site-owned code sets no cookies; analytics is configured as cookieless. Browser inspection of third-party behaviour is tracked under analytics privacy."
+    },
+    "clear-site-data": {
+      "category": "security",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No logout, accounts or application state to clear."
+    },
+    "caa-records": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "DNS CAA records and permitted certificate issuers have not been independently verified."
+    },
+    "rpki": {
+      "category": "security",
+      "priority": "recommended",
+      "status": "external",
+      "check": "manual",
+      "notes": "Routing announcements belong to Cloudflare and its network providers; routing validation was not independently audited."
+    },
+    "dnssec": {
+      "category": "security",
+      "priority": "optional",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Registrar and authoritative DNS signing/delegation have not been independently verified."
+    },
+    "dane": {
+      "category": "security",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "Use normal browser PKI on Cloudflare; no DANE-specific deployment or client requirement."
+    },
+    "well-known-overview": {
+      "category": "well-known",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Live /.well-known/security.txt is accessible. Other identity/auth/API well-known endpoints are not applicable; security.txt content defects are tracked separately."
+    },
+    "change-password": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No password accounts."
+    },
+    "webauthn": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No WebAuthn relying party."
+    },
+    "passkey-endpoints": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No passkey enrolment or management."
+    },
+    "openid-configuration": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "Not an OpenID Connect identity provider."
+    },
+    "oauth-authorization-server": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "Not an OAuth authorization server."
+    },
+    "oauth-protected-resource": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No OAuth-protected resources."
+    },
+    "gpc-json": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "auto-build",
+      "notes": "No sale/sharing or consent-dependent processing declared in site code; defer a GPC commitment endpoint until privacy practices are documented and verified."
+    },
+    "api-catalog": {
+      "category": "well-known",
+      "priority": "recommended",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "No public service API; static JSON downloads are documented in the audit and do not require API discovery infrastructure."
+    },
+    "webfinger": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No federated user identities or account discovery."
+    },
+    "apple-app-site-association": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No associated iOS app or universal link integration."
+    },
+    "assetlinks-json": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No associated Android app or app-link integration."
+    },
+    "nodeinfo": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "Not a federated social server."
+    },
+    "traffic-advice": {
+      "category": "well-known",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "auto-build",
+      "notes": "Default CDN handling is sufficient for this public page; no prefetch throttling requirement or special traffic advice policy."
+    },
+    "agent-readiness-overview": {
+      "category": "agent-readiness",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Essay is readable without JS; chart.json and messages.json expose the data. Page lacks linked machine-readable alternatives and structured dataset metadata."
+    },
+    "llms-txt": {
+      "category": "agent-readiness",
+      "priority": "recommended",
+      "status": "wontfix",
+      "check": "auto-build",
+      "notes": "A single page plus existing dataset links does not need a second curated navigation document."
+    },
+    "llms-full-txt": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "auto-build",
+      "notes": "Do not duplicate the complete essay/archive as another maintained text bundle; public source and dataset are already linked."
+    },
+    "markdown-source-endpoints": {
+      "category": "agent-readiness",
+      "priority": "recommended",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "Keep the existing HTML page and public repository; do not introduce a separate Markdown publishing pipeline for one essay."
+    },
+    "search-for-agents": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "No site search; one page does not need a search-discovery endpoint."
+    },
+    "robots-for-ai-crawlers": {
+      "category": "agent-readiness",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Live 2027-01-02: Cloudflare-managed robots.txt allows general crawling and explicitly blocks named training crawlers including GPTBot, ClaudeBot and CCBot. These rules are managed outside this repository."
+    },
+    "content-signals": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Live 2027-01-02: Cloudflare-managed robots.txt declares search=yes, ai-train=no and use=reference; not generated by repository source."
+    },
+    "tdmrep": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "auto-live",
+      "notes": "No TDM reservation policy is configured; do not invent a licensing declaration beyond the existing prose/data licences."
+    },
+    "agent-name-service": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "Site does not publish or operate an autonomous agent."
+    },
+    "web-bot-auth": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "Public resources need no authenticated bot identities."
+    },
+    "auth-md": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No authenticated routes or login flow to document."
+    },
+    "stable-urls": {
+      "category": "agent-readiness",
+      "priority": "required",
+      "status": "pass",
+      "check": "manual",
+      "notes": "Canonical deployment target is the root domain; root-relative assets and JSON retain stable paths. Canonical metadata is a separate gap."
+    },
+    "structured-data-for-agents": {
+      "category": "agent-readiness",
+      "priority": "recommended",
+      "status": "fail",
+      "check": "auto-build",
+      "notes": "No JSON-LD identifying the dataset or page."
+    },
+    "machine-readable-formats": {
+      "category": "agent-readiness",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Generated messages.json and chart.json are parseable structured data; sitemap.xml and public CSV dataset are available."
+    },
+    "link-headers": {
+      "category": "agent-readiness",
+      "priority": "recommended",
+      "status": "wontfix",
+      "check": "auto-live",
+      "notes": "HTML and robots provide primary discovery; no alternate content negotiation or multi-endpoint service warrants Link headers for this one-page site."
+    },
+    "mcp-and-tool-discovery": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No tools or MCP server to expose."
+    },
+    "a2a-agent-cards": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No agent-to-agent service."
+    },
+    "agentic-commerce-protocol": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No commerce, checkout or product catalogue."
+    },
+    "universal-commerce-protocol": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No commerce or merchant integration."
+    },
+    "agent-skills-discovery": {
+      "category": "agent-readiness",
+      "priority": "recommended",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "No executable agent skills published by this site."
+    },
+    "dns-aid": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No agent service to advertise in DNS."
+    },
+    "agentic-resource-discovery": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No agent-hosted resources or tools; ordinary static resources use stable URLs."
+    },
+    "nlweb": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No conversational search service."
+    },
+    "webmcp": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "Read-only visualisation has no user workflow requiring browser-exposed tools."
+    },
+    "okf-bundle": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "Do not add a separate knowledge bundle to one essay with linked public CSV and generated JSON."
+    },
+    "schemamap": {
+      "category": "agent-readiness",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "auto-build",
+      "notes": "No large structured-content corpus; sitemap and future Dataset JSON-LD are sufficient in scope."
+    },
+    "core-web-vitals": {
+      "category": "performance",
+      "priority": "required",
+      "status": "partial",
+      "check": "manual",
+      "notes": "No current field CrUX/RUM results or measured LCP/INP/CLS are recorded. Static delivery alone does not prove good CWV."
+    },
+    "long-tasks": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Full Plotly bundle and thousands of message rows may create long tasks; no main-thread performance trace has been captured."
+    },
+    "image-optimization": {
+      "category": "performance",
+      "priority": "required",
+      "status": "na",
+      "check": "manual",
+      "notes": "No in-page content images; the existing PNG is a social preview rather than an LCP resource."
+    },
+    "lazy-loading": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No below-the-fold image/video collection. The chart is early page content and should not be indiscriminately lazy-loaded."
+    },
+    "preload-prefetch-preconnect": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "auto-build",
+      "notes": "No font preconnect or preload hints; Google Fonts is discovered through a CSS import. Measure before adding hints."
+    },
+    "early-hints": {
+      "category": "performance",
+      "priority": "optional",
+      "status": "external",
+      "check": "auto-live",
+      "notes": "103 Early Hints is managed by Cloudflare; a final Link header is not proof of 103 delivery and no transport capture was taken."
+    },
+    "cache-control": {
+      "category": "performance",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Live 2027-01-02: HTML uses public,max-age=0,must-revalidate; Plotly uses public,max-age=3600; messages.json revalidates. Stable filenames must not use immutable caching."
+    },
+    "vary": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "auto-live",
+      "notes": "Live negotiated homepage response has no Vary header despite Brotli delivery. Cloudflare owns edge negotiation; cache correctness across encodings has not been tested."
+    },
+    "conditional-requests": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "auto-live",
+      "notes": "Live homepage GET has no ETag, while messages.json HEAD returns an ETag. Conditional validation is checked for data; homepage validator behaviour remains incomplete."
+    },
+    "no-vary-search": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "na",
+      "check": "auto-live",
+      "notes": "No query-driven search or content variants; do not copy the reading site's /tag-search/ policy."
+    },
+    "compression": {
+      "category": "performance",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Live 2027-01-02: homepage negotiated Brotli with Accept-Encoding: br,gzip."
+    },
+    "font-loading": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Google Fonts requests display=swap and fallback font families exist. CSS @import adds discovery delay and external network dependence; no local font files."
+    },
+    "critical-css": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "wontfix",
+      "check": "auto-build",
+      "notes": "The existing stylesheet is small and cacheable; do not duplicate it inline without measured LCP benefit."
+    },
+    "script-loading": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "manual",
+      "notes": "Plotly and site JS are deferred in dependency order; GoatCounter loads asynchronously; no synchronous head scripts."
+    },
+    "http3": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Production advertises h3 via Alt-Svc, observed 2027-01-02. Actual QUIC negotiation was not tested."
+    },
+    "http1-workarounds": {
+      "category": "performance",
+      "priority": "avoid",
+      "status": "pass",
+      "check": "manual",
+      "notes": "No domain sharding, sprite workaround, concatenation pipeline or forced connection hacks."
+    },
+    "speculation-rules": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "No second content page to prefetch or prerender."
+    },
+    "resource-hints": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "auto-build",
+      "notes": "No resource hints; external font connection setup may be improved after measurement."
+    },
+    "view-transitions": {
+      "category": "performance",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No internal page transitions or multi-page navigation."
+    },
+    "bfcache": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "auto-live",
+      "notes": "No unload listeners in site-owned code; real browser back/forward restoration including Plotly/analytics has not been measured."
+    },
+    "visibility-aware-rendering": {
+      "category": "performance",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "No polling or background work loop; add offscreen rendering optimisation only if a trace demonstrates benefit."
+    },
+    "css-containment": {
+      "category": "performance",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "Do not introduce containment or content-visibility to the small essay without measuring chart/table layout impact."
+    },
+    "scroll-driven-animations": {
+      "category": "performance",
+      "priority": "optional",
+      "status": "na",
+      "check": "auto-build",
+      "notes": "No scroll-linked animations."
+    },
+    "scrollbar-gutter": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "pass",
+      "check": "auto-build",
+      "notes": "Message scroll container declares scrollbar-gutter: stable."
+    },
+    "dynamic-viewport-units": {
+      "category": "performance",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No full-screen panel or vh-based layout; message/chart heights are bounded pixel values."
+    },
+    "compression-dictionary-transport": {
+      "category": "performance",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "Shared compression dictionaries are disproportionate for one page and a few static files."
+    },
+    "server-timing": {
+      "category": "performance",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No application request computation to instrument; static build timings are separate from HTTP request timings."
+    },
+    "privacy-policy": {
+      "category": "privacy",
+      "priority": "required",
+      "status": "fail",
+      "check": "auto-build",
+      "notes": "No visitor-facing privacy notice covers GoatCounter, Cloudflare request logs or Google Fonts requests."
+    },
+    "cookie-consent": {
+      "category": "privacy",
+      "priority": "required",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Site-owned code stores no cookies and GoatCounter is described as cookieless; actual third-party storage and applicable consent basis have not been verified. A banner is not assumed necessary."
+    },
+    "global-privacy-control": {
+      "category": "privacy",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "No GPC handling or documented privacy commitment; whether processing needs a GPC response requires verification of actual data practices."
+    },
+    "third-party-scripts": {
+      "category": "privacy",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "One async GoatCounter script is intentional; Google Fonts is also a third-party request. No visitor disclosure or browser network/storage audit."
+    },
+    "storage-access-api": {
+      "category": "privacy",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No embedded cross-site login or third-party storage access feature."
+    },
+    "analytics-privacy": {
+      "category": "privacy",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "GoatCounter is configured as cookieless, but hosted retention, request data, GPC behaviour and third-party implementation have not been independently verified."
+    },
+    "data-minimization": {
+      "category": "privacy",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "No forms/accounts or site-owned identifiers. Cloudflare config enables persisted full-sampling logs and analytics/font requests; retention and necessity have not been reviewed."
+    },
+    "error-pages": {
+      "category": "resilience",
+      "priority": "required",
+      "status": "pass",
+      "check": "auto-live",
+      "notes": "Live 2027-01-02: nonexistent path returns HTTP 404; static source provides a custom 404 with a home link."
+    },
+    "maintenance-pages": {
+      "category": "resilience",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No stateful application or planned downtime requiring a maintenance mode; old static deployment can remain serving during builds."
+    },
+    "graceful-degradation": {
+      "category": "resilience",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Essay/statistics render without JS and noscript links to dataset; chart and message archive have no inline fallback. Fetch failures display errors."
+    },
+    "offline-support": {
+      "category": "resilience",
+      "priority": "optional",
+      "status": "wontfix",
+      "check": "auto-build",
+      "notes": "No service worker or offline caching requirement for this periodically updated public visualisation."
+    },
+    "pwa-manifest": {
+      "category": "resilience",
+      "priority": "recommended",
+      "status": "wontfix",
+      "check": "auto-build",
+      "notes": "Not an installable application; avoid adding a manifest and icon suite merely for checklist completion."
+    },
+    "monitoring-uptime": {
+      "category": "resilience",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Cloudflare observability logs are configured; no independent uptime probe, alerts or broken-data freshness monitoring is present in this repository."
+    },
+    "deprecation-and-sunset": {
+      "category": "resilience",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No versioned service API or planned endpoint retirement."
+    },
+    "redirect-by": {
+      "category": "resilience",
+      "priority": "recommended",
+      "status": "wontfix",
+      "check": "manual",
+      "notes": "Redirects are Cloudflare dashboard rules outside this repo; no redirect diagnostic header is required for the single www canonicalisation."
+    },
+    "ipv6": {
+      "category": "resilience",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Cloudflare normally serves dual stack, but authoritative AAAA and successful IPv6 delivery have not been independently verified. The www 100:: origin placeholder is not evidence of end-to-end IPv6 reachability."
+    },
+    "international-url-structure": {
+      "category": "internationalisation",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "Only one English UI/essay version, with no translated routes."
+    },
+    "hreflang": {
+      "category": "internationalisation",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No alternate language versions."
+    },
+    "localised-metadata": {
+      "category": "internationalisation",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "Only one English page version."
+    },
+    "sitemap-hreflang": {
+      "category": "internationalisation",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No translated pages to link in the sitemap."
+    },
+    "avoid-auto-geo-redirects": {
+      "category": "internationalisation",
+      "priority": "avoid",
+      "status": "pass",
+      "check": "manual",
+      "notes": "No geolocation, language sniffing or automatic language redirects in site code/config."
+    },
+    "lang-attribute": {
+      "category": "internationalisation",
+      "priority": "required",
+      "status": "partial",
+      "check": "manual",
+      "notes": "Root lang=en is correct for UI/essay; multilingual messages have no per-message language tags."
+    },
+    "translate-attribute": {
+      "category": "internationalisation",
+      "priority": "optional",
+      "status": "partial",
+      "check": "manual",
+      "notes": "No explicit translate=no protection for verbatim SMS examples, identifiers or archive messages."
+    },
+    "language-switcher": {
+      "category": "internationalisation",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "No translated site versions to switch between."
+    },
+    "rtl-support": {
+      "category": "internationalisation",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "No dir=auto on SMS cells or bidi isolation; arbitrary multilingual dataset content has not been tested for RTL display."
+    },
+    "writing-modes": {
+      "category": "internationalisation",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "No vertical typography requirement or vertical-language edition."
+    },
+    "locale-content": {
+      "category": "internationalisation",
+      "priority": "recommended",
+      "status": "partial",
+      "check": "manual",
+      "notes": "English month names and percentages are built into the page; JS count formatting uses browser locale. No localisation feature is claimed and mixed SMS dates remain chart data."
+    },
+    "plural-rules": {
+      "category": "internationalisation",
+      "priority": "recommended",
+      "status": "na",
+      "check": "manual",
+      "notes": "UI uses plural message labels for bulk archives; no locale-aware translated count grammar or singular/plural template system."
+    },
+    "idn-support": {
+      "category": "internationalisation",
+      "priority": "optional",
+      "status": "na",
+      "check": "manual",
+      "notes": "ASCII-only site domain; no user-supplied domain inputs or internationalised-domain feature."
+    }
+  }
+}

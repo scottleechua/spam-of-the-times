@@ -33,3 +33,5 @@ jobs:
         run: npm --prefix site run check
       - name: Check browser script syntax
         run: node --check site/assets/site.js
+      - name: Check website specification baseline
+        run: node scripts/check-spec.mjs --build
