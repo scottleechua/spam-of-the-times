@@ -7,7 +7,7 @@
     "wrangler": "^4.177.0"
   },
   "scripts": {
-    "build": "uv run --frozen python app.py --refresh-data && cf build",
+    "build": "uv run --frozen python build.py --refresh-data && cf build",
     "deploy": "cf deploy --prebuilt",
     "check": "cf deploy --prebuilt --dry-run"
   },

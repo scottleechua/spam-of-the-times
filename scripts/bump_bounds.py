@@ -4,9 +4,10 @@ import re
 import tomllib
 from pathlib import Path
 
-PYPROJECT = Path("pyproject.toml")
+SITE = Path(__file__).resolve().parents[1] / "site"
+PYPROJECT = SITE / "pyproject.toml"
 
-with open("uv.lock", "rb") as f:
+with (SITE / "uv.lock").open("rb") as f:
     locked = {
         re.sub(r"[-_.]+", "-", p["name"]).lower(): p["version"]
         for p in tomllib.load(f)["package"]

@@ -5,7 +5,6 @@ description = ""
 authors = [
     {name = "Scott Lee Chua", email = "scottleechua@gmail.com"}
 ]
-readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
     "pandas>=3.1.2",

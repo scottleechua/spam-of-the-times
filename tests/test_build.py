@@ -7,10 +7,16 @@ import json
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from unittest.mock import patch
 
-from app import build, prepare_output, read_messages, refresh_data, write_sitemap
+spec = spec_from_file_location(
+    "site_build", Path(__file__).resolve().parents[1] / "site/build.py"
+)
+assert spec is not None and spec.loader is not None
+builder = module_from_spec(spec)
+spec.loader.exec_module(builder)
 
 
 class StaticBuildTests(unittest.TestCase):
@@ -19,18 +25,19 @@ class StaticBuildTests(unittest.TestCase):
             dataset = Path(temporary) / "messages.csv"
             dataset.write_bytes(b"previous snapshot")
             with (
-                patch(
-                    "app.urllib.request.urlopen",
+                patch.object(
+                    builder.urllib.request,
+                    "urlopen",
                     return_value=io.BytesIO(b"<html>error</html>"),
                 ),
                 self.assertRaises(ValueError),
             ):
-                refresh_data(dataset)
+                builder.refresh_data(dataset)
             self.assertEqual(dataset.read_bytes(), b"previous snapshot")
 
     def test_rejects_empty_dataset(self):
         with self.assertRaisesRegex(ValueError, "no usable messages"):
-            read_messages(
+            builder.read_messages(
                 io.StringIO("text,date-received,category\n<BLANK>,2024-01-01,spam\n")
             )
 
@@ -40,7 +47,7 @@ class StaticBuildTests(unittest.TestCase):
             dataset = root / "messages.csv"
             dataset.write_text("keep me")
             with self.assertRaises(ValueError):
-                prepare_output(root, dataset)
+                builder.prepare_output(root, dataset)
             self.assertEqual(dataset.read_text(), "keep me")
 
     def test_sitemap_discovers_built_pages(self):
@@ -60,7 +67,7 @@ class StaticBuildTests(unittest.TestCase):
                 page.parent.mkdir(parents=True, exist_ok=True)
                 page.write_text("")
 
-            write_sitemap(output)
+            builder.write_sitemap(output)
             sitemap = ET.parse(output / "sitemap.xml").getroot()
             namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
             self.assertEqual(
@@ -102,7 +109,7 @@ class StaticBuildTests(unittest.TestCase):
             output.mkdir()
             (output / "removed-page.html").write_text("obsolete")
             (output / "removed-asset.js").write_text("obsolete")
-            build(dataset, output)
+            builder.build(dataset, output)
             self.assertFalse((output / "removed-page.html").exists())
             self.assertFalse((output / "removed-asset.js").exists())
             messages = json.loads(

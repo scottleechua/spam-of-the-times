@@ -15,20 +15,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          python-version: '3.15'
+          working-directory: site
       - uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version-file: site/.node-version
           cache: npm
+          cache-dependency-path: site/package-lock.json
       - name: Install Cloudflare tooling
-        run: npm ci
+        run: npm --prefix site ci
       - name: Install build dependencies
-        run: uv sync --frozen
+        run: uv sync --project site --frozen
       - name: Test static build
-        run: uv run --frozen python -m unittest discover -s tests
+        run: uv run --project site --frozen python -m unittest discover -s tests
       - name: Build with latest public dataset
-        run: npm run build
+        run: npm --prefix site run build
       - name: Validate Cloudflare configuration and output
-        run: npm run check
+        run: npm --prefix site run check
       - name: Check browser script syntax
-        run: node --check assets/site.js
+        run: node --check site/assets/site.js

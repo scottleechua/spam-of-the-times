@@ -14,7 +14,7 @@ updates:
         patterns: ["*"]
 
   - package-ecosystem: uv
-    directory: /
+    directory: /site
     schedule:
       interval: cron
       cronjob: "23 4 1 * *"
@@ -42,7 +42,7 @@ updates:
         patterns: ["*"]
 
   - package-ecosystem: npm
-    directory: /
+    directory: /site
     schedule:
       interval: weekly
     groups:
