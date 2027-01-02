@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="a personal history of spam, marketing, and other text messages.">
 <meta name="google" content="nositelinkssearchbox">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spamofthetimes.com/">
 <meta property="og:title" content="spam of the times">
 <meta property="og:description" content="a personal history of spam, marketing, and other text messages.">
 <meta property="og:image" content="https://raw.githubusercontent.com/scottleechua/spam-of-the-times/main/site/assets/header_spamofthetimes.png">
@@ -16,6 +20,7 @@
 <meta property="twitter:image:alt" content="screenshot of a chart entitled &#x27;spam of the times&#x27; showing the count of spam texts received per day betwen September 2022 and February 2024">
 <meta name="robots" content="noarchive">
 <title>spam of the times</title>
+<link rel="canonical" href="https://spamofthetimes.com/">
 <link rel="icon" href="/assets/favicon.ico">
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/plotly.min.js"></script>
@@ -23,7 +28,8 @@
 <script data-goatcounter="https://spamott.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<main id="main-content" tabindex="-1">
 <h1>spam of the times
 </h1>
 <div class="download-menu">
@@ -72,6 +78,9 @@
 <table>
 <caption class="visually-hidden">Archived messages in the selected category, newest first
 </caption>
+<thead class="visually-hidden">
+<tr><th scope="col">Message</th></tr>
+</thead>
 <tbody id="table-container">
 </tbody>
 </table>
@@ -96,14 +105,14 @@
 <p>For questions, feedback, or to get ⚠️ FREE signup instant cash!! 💰 — email scottleechua [at] gmail [dot] com.
 </p>
 <br>
-<footer>
-<p>favicon from <a href="https://www.flaticon.com/free-icons/old-phone" target="_blank" rel="noopener noreferrer">Flaticon</a><br>© 2024–{{YEAR}} <a href="https://scottleechua.com" target="_blank" rel="noopener noreferrer">Scott Lee Chua</a> 🇵🇭
-</p>
-</footer>
-</div>
 <noscript>
 <p>Enable JavaScript to view the interactive chart and message archive. You can also download the dataset using the links above.
 </p>
 </noscript>
+</main>
+<footer>
+<p>favicon from <a href="https://www.flaticon.com/free-icons/old-phone" target="_blank" rel="noopener noreferrer">Flaticon</a><br>© 2024–{{YEAR}} <a href="https://scottleechua.com" target="_blank" rel="noopener noreferrer">Scott Lee Chua</a> 🇵🇭
+</p>
+</footer>
 </body>
 </html>
