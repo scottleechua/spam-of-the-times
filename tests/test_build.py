@@ -5,12 +5,46 @@ import datetime
 import json
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from app import build
+from app import build, write_sitemap
 
 
 class StaticBuildTests(unittest.TestCase):
+    def test_sitemap_discovers_built_pages(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            for name in [
+                "index.html",
+                "about.html",
+                "guides/index.html",
+                "guides/hello world.html",
+                "404.html",
+                "guides/404.html",
+                "assets/site.js",
+                "messages.json",
+            ]:
+                page = output / name
+                page.parent.mkdir(parents=True, exist_ok=True)
+                page.write_text("")
+
+            write_sitemap(output)
+            sitemap = ET.parse(output / "sitemap.xml").getroot()
+            namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+            self.assertEqual(
+                [
+                    node.text
+                    for node in sitemap.findall(f"{namespace}url/{namespace}loc")
+                ],
+                [
+                    "https://spamofthetimes.com/",
+                    "https://spamofthetimes.com/about",
+                    "https://spamofthetimes.com/guides/",
+                    "https://spamofthetimes.com/guides/hello%20world",
+                ],
+            )
+
     def test_build_preserves_chart_statistics_and_message_filtering(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -75,6 +109,16 @@ class StaticBuildTests(unittest.TestCase):
             ]:
                 self.assertTrue((output / asset).is_file(), asset)
             self.assertFalse((output / "text-messages.csv").exists())
+            sitemap = ET.parse(output / "sitemap.xml").getroot()
+            namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+            self.assertEqual(sitemap.tag, namespace + "urlset")
+            self.assertEqual(
+                [
+                    node.text
+                    for node in sitemap.findall(f"{namespace}url/{namespace}loc")
+                ],
+                ["https://spamofthetimes.com/"],
+            )
 
 
 if __name__ == "__main__":

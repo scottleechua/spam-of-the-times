@@ -5,13 +5,16 @@ import datetime
 import json
 import shutil
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import quote
 
 import pandas as pd
 import plotly.express as px
 from plotly.offline import get_plotlyjs
 
 ROOT = Path(__file__).resolve().parent
+SITE_URL = "https://spamofthetimes.com"
 DATA_URL = "https://raw.githubusercontent.com/scottleechua/data/main/spam-and-marketing-sms/text-messages.csv"
 
 
@@ -22,6 +25,30 @@ def refresh_data(dataset):
     if not content:
         raise ValueError("Downloaded dataset is empty")
     dataset.write_bytes(content)
+
+
+def write_sitemap(output):
+    """Discover built HTML pages using Cloudflare's default clean URL rules."""
+    paths = set()
+    for page in output.rglob("*.html"):
+        if page.name == "404.html":
+            continue
+        relative = page.relative_to(output)
+        if page.name == "index.html":
+            parent = relative.parent.as_posix()
+            path = "/" if parent == "." else f"/{parent}/"
+        else:
+            path = f"/{relative.with_suffix('').as_posix()}"
+        paths.add(path)
+
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for path in sorted(paths):
+        url = ET.SubElement(sitemap, "url")
+        ET.SubElement(url, "loc").text = SITE_URL + quote(path, safe="/")
+    ET.indent(sitemap, space="  ")
+    ET.ElementTree(sitemap).write(
+        output / "sitemap.xml", encoding="utf-8", xml_declaration=True
+    )
 
 
 def build(dataset, output):
@@ -142,6 +169,7 @@ def build(dataset, output):
         for category in ["spam", "ads", "gov"]
     }
     (output / "messages.json").write_text(json.dumps(messages, ensure_ascii=False))
+    write_sitemap(output)
     print(f"Built {output} from {len(df):,} messages")
 
 
