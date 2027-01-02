@@ -1,4 +1,4 @@
-.PHONY: build cloudflare-build dev cf-dev init refresh test check release update
+.PHONY: build cloudflare-build dev init refresh test check release update
 
 build:
 	uv run python app.py
@@ -11,9 +11,6 @@ refresh:
 
 dev: build
 	uv run python -m http.server 8050 --bind 127.0.0.1 --directory dist
-
-cf-dev:
-	npm run dev
 
 test:
 	uv run --frozen python -m unittest discover -s tests

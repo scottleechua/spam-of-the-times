@@ -5,7 +5,6 @@
 .env
 .ruff_cache/
 text-messages.csv
-.python-version
 dist/
 .wrangler/
 node_modules/

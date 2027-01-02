@@ -8,14 +8,10 @@
   },
   "scripts": {
     "build": "uv run --frozen python app.py --refresh-data && cf build",
-    "dev": "uv run --frozen python app.py && cf dev --host 127.0.0.1",
     "deploy": "cf deploy --prebuilt",
     "check": "cf deploy --prebuilt --dry-run"
   },
   "engines": {
     "node": ">=24"
-  },
-  "overrides": {
-    "ws": "^8.23.4"
   }
 }
