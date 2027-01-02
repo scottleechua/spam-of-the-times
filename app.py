@@ -2,8 +2,10 @@
 
 import argparse
 import datetime
+import io
 import json
 import shutil
+import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -18,13 +20,56 @@ SITE_URL = "https://spamofthetimes.com"
 DATA_URL = "https://raw.githubusercontent.com/scottleechua/data/main/spam-and-marketing-sms/text-messages.csv"
 
 
+def read_messages(source):
+    """Load usable messages and reject responses that are not the expected CSV."""
+    df = pd.read_csv(source, on_bad_lines="skip")
+    required = {"text", "date-received", "category"}
+    missing = required.difference(df.columns)
+    if missing:
+        raise ValueError(f"Dataset is missing columns: {', '.join(sorted(missing))}")
+    df = df.dropna(subset=sorted(required)).copy()
+    df["text"] = df["text"].astype(str).str.lstrip()
+    df = df[~df["text"].isin(["", "<BLANK>"])].copy()
+    if df.empty:
+        raise ValueError("Dataset contains no usable messages")
+    df["date-received"] = pd.to_datetime(df["date-received"]).dt.date
+    return df
+
+
 def refresh_data(dataset):
-    """Replace the local snapshot only after a successful download."""
+    """Validate a download before atomically replacing the local snapshot."""
     with urllib.request.urlopen(DATA_URL, timeout=60) as response:
         content = response.read()
     if not content:
         raise ValueError("Downloaded dataset is empty")
-    dataset.write_bytes(content)
+    read_messages(io.BytesIO(content))
+    with tempfile.NamedTemporaryFile(dir=dataset.parent, delete=False) as handle:
+        temporary = Path(handle.name)
+        handle.write(content)
+    try:
+        temporary.replace(dataset)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def prepare_output(output, dataset):
+    """Clear a dedicated build directory without deleting source or input data."""
+    if output.is_symlink():
+        raise ValueError("Build output cannot be a symbolic link")
+    output = output.resolve()
+    project = ROOT.resolve()
+    if (
+        output == project
+        or output in project.parents
+        or (project in output.parents and output != project / "dist")
+        or dataset.resolve().is_relative_to(output)
+    ):
+        raise ValueError(
+            "Build output must be a separate directory from source and data"
+        )
+    if output.exists():
+        shutil.rmtree(output)
+    output.mkdir(parents=True)
 
 
 def write_sitemap(output):
@@ -52,12 +97,8 @@ def write_sitemap(output):
 
 
 def build(dataset, output):
-    df = pd.read_csv(dataset, on_bad_lines="skip")
+    df = read_messages(dataset)
 
-    df["text"] = df["text"].str.lstrip()
-    df = df[df["text"] != "<BLANK>"]
-
-    df["date-received"] = pd.to_datetime(df["date-received"]).dt.date
     num_days = (df["date-received"].max() - df["date-received"].min()).days + 1
     latest_month = df["date-received"].max().strftime("%b %Y")
     total_texts = len(df)
@@ -145,7 +186,7 @@ def build(dataset, output):
     for key, value in replacements.items():
         page = page.replace("{{" + key + "}}", value)
 
-    output.mkdir(parents=True, exist_ok=True)
+    prepare_output(output, dataset)
     ignore = shutil.ignore_patterns(".DS_Store")
     shutil.copytree(
         ROOT / "assets", output / "assets", dirs_exist_ok=True, ignore=ignore
@@ -168,7 +209,9 @@ def build(dataset, output):
         .tolist()
         for category in ["spam", "ads", "gov"]
     }
-    (output / "messages.json").write_text(json.dumps(messages, ensure_ascii=False))
+    (output / "messages.json").write_text(
+        json.dumps(messages, ensure_ascii=False, allow_nan=False)
+    )
     write_sitemap(output)
     print(f"Built {output} from {len(df):,} messages")
 
@@ -176,7 +219,12 @@ def build(dataset, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "text-messages.csv")
-    parser.add_argument("--output", type=Path, default=ROOT / "dist")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "dist",
+        help="Dedicated output directory, replaced on each build",
+    )
     parser.add_argument(
         "--refresh-data",
         action="store_true",

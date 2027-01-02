@@ -2,16 +2,47 @@
 
 import csv
 import datetime
+import io
 import json
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest.mock import patch
 
-from app import build, write_sitemap
+from app import build, prepare_output, read_messages, refresh_data, write_sitemap
 
 
 class StaticBuildTests(unittest.TestCase):
+    def test_failed_download_preserves_local_snapshot(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            dataset = Path(temporary) / "messages.csv"
+            dataset.write_bytes(b"previous snapshot")
+            with (
+                patch(
+                    "app.urllib.request.urlopen",
+                    return_value=io.BytesIO(b"<html>error</html>"),
+                ),
+                self.assertRaises(ValueError),
+            ):
+                refresh_data(dataset)
+            self.assertEqual(dataset.read_bytes(), b"previous snapshot")
+
+    def test_rejects_empty_dataset(self):
+        with self.assertRaisesRegex(ValueError, "no usable messages"):
+            read_messages(
+                io.StringIO("text,date-received,category\n<BLANK>,2024-01-01,spam\n")
+            )
+
+    def test_output_cannot_replace_input_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            dataset = root / "messages.csv"
+            dataset.write_text("keep me")
+            with self.assertRaises(ValueError):
+                prepare_output(root, dataset)
+            self.assertEqual(dataset.read_text(), "keep me")
+
     def test_sitemap_discovers_built_pages(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
@@ -62,11 +93,24 @@ class StaticBuildTests(unittest.TestCase):
                         ["notification text", "2024-01-04", "notifs"],
                         ["password text", "2024-01-05", "OTP"],
                         ["<BLANK>", "2024-03-01", "spam"],
+                        ["", "2024-03-02", "spam"],
+                        ["   ", "2024-03-03", "ads"],
+                        ["missing date", "", "gov"],
                     ]
                 )
 
+            output.mkdir()
+            (output / "removed-page.html").write_text("obsolete")
+            (output / "removed-asset.js").write_text("obsolete")
             build(dataset, output)
-            messages = json.loads((output / "messages.json").read_text())
+            self.assertFalse((output / "removed-page.html").exists())
+            self.assertFalse((output / "removed-asset.js").exists())
+            messages = json.loads(
+                (output / "messages.json").read_text(),
+                parse_constant=lambda value: self.fail(
+                    f"Invalid JSON constant: {value}"
+                ),
+            )
             self.assertEqual(
                 messages,
                 {
