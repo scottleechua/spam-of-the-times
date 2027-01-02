@@ -12,8 +12,6 @@ Interactive demo / dataviz for my [public dataset](https://github.com/scottleech
 
 ## Local development
 
-Deployment inputs live in `site/`: the generator (`build.py`), page sources, assets, dependencies, runtime versions, and Cloudflare configuration. Tests, maintenance scripts, CI workflows, and documentation stay at the repository root.
-
 Requires Python 3.15+, Node.js 24+, npm, [Make](https://www.gnu.org/software/make/), and [uv](https://docs.astral.sh/uv/).
 
 ```sh
@@ -21,17 +19,12 @@ make init
 make dev
 ```
 
-Open http://127.0.0.1:8050. Build output is generated in `site/dist/`; the downloaded CSV and generated files are ignored by Git.
-
 ## Deploy to Cloudflare Workers
 
-- **Root directory:** `site`
+- **Root directory:** `/site`
 - **Build command:** `npm run build`
 - **Deploy command:** `npm run deploy`
 - **Build watch paths — include:** `site/*`
-- **Build watch paths — exclude:** leave empty
-
-Keep automatic dependency installation enabled. Runtime versions come from `site/.node-version` and `site/.python-version`; no custom build variables or application secrets are needed.
 
 To validate locally without publishing, run:
 
